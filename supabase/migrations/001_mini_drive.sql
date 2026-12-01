@@ -7,7 +7,7 @@ create table public.profiles (
 create table public.folders (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null references public.profiles(id) on delete cascade,
- name text not null check (length(trim(name)) between 1 and 120 and name !~ E'[\\\\/\\x01-\\x1F]'),
+ name text not null check (length(trim(name)) between 1 and 120 and name !~ '[[:cntrl:]/]' and strpos(name,chr(92))=0),
  parent_id uuid,
  created_at timestamptz not null default now(),
  unique(id, user_id),
@@ -20,7 +20,7 @@ create table public.files (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null references public.profiles(id) on delete cascade,
  folder_id uuid,
- name text not null check (length(trim(name)) between 1 and 120 and name !~ E'[\\\\/\\x01-\\x1F]'),
+ name text not null check (length(trim(name)) between 1 and 120 and name !~ '[[:cntrl:]/]' and strpos(name,chr(92))=0),
  description text not null default '' check(length(description)<=500),
  storage_path text not null unique check (split_part(storage_path,'/',1) = user_id::text),
  size bigint not null check (size > 0 and size <= 10485760),

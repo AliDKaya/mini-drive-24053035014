@@ -1,4 +1,4 @@
-Canlı adres: Henüz yayınlanmadı.
+Canlı adres: https://mini-drive-24053035014.vercel.app/
 
 # Mini Drive
 

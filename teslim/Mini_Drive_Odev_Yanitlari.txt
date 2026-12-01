@@ -28,7 +28,5 @@ Kalitenin başlıca bileşenleri çözünürlük (örneğin 720p veya 1080p), bi
 
 5) Mini Drive platformunun Vercel bağlantısı
 
-Canlı yayın henüz tamamlanmadı. Doğrulanan Vercel bağlantısı teslimden önce bu alana eklenecektir.
-
-6) Ara sınav kâğıdı paylaşımı için e-posta adresi (isteğe bağlı)
+https://mini-drive-24053035014.vercel.app/
 
