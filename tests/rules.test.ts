@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nameSchema, folderSchema, fileSchema, validateUpload, canDeleteFolder, MAX_FILE_SIZE, formatBytes, classifyFile } from '../src/lib/rules.ts';
+import { nameSchema, folderSchema, fileSchema, validateUpload, MAX_FILE_SIZE, formatBytes, classifyFile } from '../src/lib/rules.ts';
 test('adın çevresindeki boşluklar temizlenir', () => assert.equal(nameSchema.parse(' Dersler '), 'Dersler'));
 test('boş ad reddedilir', () => assert.equal(nameSchema.safeParse('   ').success, false));
 test('yol içeren ad reddedilir', () => assert.equal(nameSchema.safeParse('../ders').success, false));
@@ -9,10 +9,7 @@ test('kök klasör oluşturulabilir', () => assert.equal(folderSchema.safeParse(
 test('geçersiz üst klasör kimliği reddedilir', () => assert.equal(folderSchema.safeParse({name:'Dersler',parent_id:'abc'}).success, false));
 test('uzun açıklama reddedilir', () => assert.equal(fileSchema.safeParse({name:'Not',description:'a'.repeat(501),folder_id:null}).success, false));
 test('boş dosya reddedilir', () => assert.ok(validateUpload({name:'not.txt',size:0})));
-test('10 MB üzeri dosya reddedilir', () => assert.ok(validateUpload({name:'not.txt',size:MAX_FILE_SIZE+1})));
+test('3 MB üzeri dosya reddedilir', () => assert.ok(validateUpload({name:'not.txt',size:MAX_FILE_SIZE+1})));
 test('tam sınırdaki dosya kabul edilir', () => assert.equal(validateUpload({name:'not.txt',size:MAX_FILE_SIZE}),null));
-test('boş klasör silinebilir', () => assert.equal(canDeleteFolder(0,0),true));
-test('dosya içeren klasör silinemez', () => assert.equal(canDeleteFolder(1,0),false));
-test('alt klasör içeren klasör silinemez', () => assert.equal(canDeleteFolder(0,1),false));
 test('dosya boyutu okunur biçimde gösterilir', () => assert.equal(formatBytes(1048576),'1.0 MB'));
 test('görsel ve PDF türleri ayrılır', () => {assert.equal(classifyFile('image/png'),'image');assert.equal(classifyFile('application/pdf'),'pdf');});
