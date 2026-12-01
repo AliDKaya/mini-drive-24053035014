@@ -1,0 +1,34 @@
+Mini Drive ve Web Uygulamaları
+
+BTÖ-303 Web Tabanlı ProgramlamaAli Kaya — 24053035014
+
+1) Sosyal ağlar milyonlarca kaydı nasıl saklar ve hızlı gösterir?
+
+Büyük sosyal ağlar verileri tek bir bilgisayarda tutmak yerine birden fazla sunucuya dağıtır. Veritabanını kullanıcı kimliği gibi bir anahtara göre parçalara ayırmaya “sharding” denir. Kopyalama (replikasyon) ise aynı verinin farklı sunucularda bulunmasını sağlar; okuma istekleri bu kopyalara dağıtılabilir. İndeksler, aranan kaydı bulmak için tablonun tamamını tarama ihtiyacını azaltır. Ancak indeksler ek depolama kullanır ve yazma maliyetini artırabilir. Kaynak: AWS, veritabanı parçalama. PostgreSQL, indeksler.
+
+Sık istenen sonuçlar önbellekte tutulur. Görseller ve videolar gibi içerikler CDN üzerinden kullanıcıya yakın noktalardan sunulur. Sayfalama ve sonsuz kaydırma sayesinde milyonlarca kayıt aynı anda indirilmez; yalnızca gerekli bölüm getirilir. Ağır işler arka planda yürütülebilir. Bu yöntemler gecikmeyi azaltır; yine de yoğunluk, bağlantı kalitesi veya arızalar nedeniyle yavaşlık yaşanabilir. Kaynak: Cloudflare, CDN mimarisi.
+
+2) Farklı yerlerdeki sunucular nasıl birlikte çalışır?
+
+Bir web uygulamasının arayüzü, kimlik doğrulaması, veritabanı ve dosya depolaması farklı veri merkezlerinde bulunabilir. Bu bileşenler internet üzerinden HTTPS ile çalışan API’ler aracılığıyla haberleşir. Yük dengeleyici gelen istekleri uygun sunuculara dağıtır; sağlık denetimleri yanıt vermeyen sunucuların kullanılmasını önlemeye yardımcı olur. Ortak veritabanı veya paylaşılan oturum deposu kullanılması, isteğin farklı bir sunucuya gitmesi durumunda da işlemlerin sürdürülebilmesini sağlar. Kaynak: Cloudflare, yük dengeleme.
+
+Mini Drive için tasarladığım yapıda arayüz Vercel’de, kullanıcı hesapları ve dosya kayıtları Supabase’de, dosyaların kendileri ise Supabase Storage’da tutulur. Tarayıcı, giriş sonrasında aldığı erişim belirteciyle Supabase’e istek gönderir. Veritabanındaki satır düzeyinde güvenlik (RLS) ve depolama politikaları kullanıcının yalnızca kendi verilerine erişmesini sağlar. Böylece bileşenler farklı yerlerde olsa da aynı uygulamanın parçaları olarak çalışır.
+
+3) Yeni cihazdan giriş e-postası nasıl gönderilir?
+
+Başarılı bir girişten sonra sistem giriş olayını kaydeder ve önceki oturumlarla karşılaştırır. Yeni cihaz veya olağandışı konum algılandığında bir bildirim oluşturulabilir. Sunucu tarafındaki işlem, e-posta sağlayıcısının API’sini ya da SMTP hizmetini kullanarak “Bu giriş size mi ait?” mesajını gönderir. Gönderim kuyruk üzerinden arka planda yapılabilir; böylece kullanıcı e-postanın gönderilmesini beklemek zorunda kalmaz. Kaynak: Auth0, yeni cihazdan giriş algılama. Amazon SES, e-posta API’si.
+
+Zaman bilgisi sunucunun kaydettiği zaman damgasından alınır. Tarayıcı ve işletim sistemi bilgileri User-Agent veya desteklenen istemci ipuçlarından tahmin edilebilir; bunlar değiştirilebilir ve kesin cihaz kimliği değildir. Konum çoğunlukla isteğin IP adresinin bir GeoIP veritabanıyla eşleştirilmesiyle yaklaşık olarak belirlenir. VPN, mobil ağ veya proxy nedeniyle gösterilen şehir yanlış olabilir. Kesin GPS konumu ise ayrıca kullanıcı izni gerektirir. Giriş uyarısının gelmesi, tek başına hesabın ele geçirildiği anlamına gelmez. Kaynak: MDN, User-Agent. MaxMind, IP konum doğruluğu.
+
+4) Video kalitesi internet hızına göre nasıl ayarlanır?
+
+Uyarlanabilir bit hızlı yayın (Adaptive Bitrate Streaming, ABR) yönteminde video farklı çözünürlük ve bit hızlarında kodlanır ve kısa parçalara bölünür. HLS veya MPEG-DASH gibi sistemlerde oynatıcı bir manifest listesinden uygun sürümü seçer. İndirme hızını, tamponda kalan süreyi ve cihazın oynatma özelliklerini değerlendirerek sıradaki parçanın kalitesini değiştirebilir. Bağlantı yavaşlarsa daha düşük bit hızlı sürüme geçerek donmayı azaltır; bağlantı yeterliyse kaliteyi yükseltir. Ölçüm yalnızca bağlantının teorik hızına dayanmaz. Kaynak: MDN, uyarlanabilir yayın.
+
+Kalitenin başlıca bileşenleri çözünürlük (örneğin 720p veya 1080p), bit hızı, kare hızı (FPS), kullanılan kodek ve sıkıştırma ayarlarıdır. Renk derinliği, HDR ve sesin kodeği/bit hızı da deneyimi etkiler. Aynı çözünürlükteki iki video farklı bit hızı veya kodek nedeniyle farklı görünebilir. Daha yüksek çözünürlük her koşulda daha iyi görüntü sağlamaz; kaynak görüntünün niteliği ve sıkıştırma düzeyi de önemlidir.
+
+5) Mini Drive platformunun Vercel bağlantısı
+
+Canlı yayın henüz tamamlanmadı. Doğrulanan Vercel bağlantısı teslimden önce bu alana eklenecektir.
+
+6) Ara sınav kâğıdı paylaşımı için e-posta adresi (isteğe bağlı)
+

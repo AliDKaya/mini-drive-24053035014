@@ -1,0 +1,41 @@
+MINI DRIVE — DURUM VE KANITLAR
+
+Bu dosya tamamlanmış teslim veya rubrik puanı iddiası değildir. Eski Laravel/Prisma araç maddeleri Supabase SQL yapısına uyarlanmıştır; yeni ödevin tam rubriği ayrıca doğrulanmalıdır.
+
+A1 Konsept: README.md ilk bölüm, en az beş cümle.
+A2 Üç varlık: profiles, folders, files; supabase/migrations/001_mini_drive.sql.
+A3 İş kuralları: README.md, src/lib/rules.ts, SQL constraint ve trigger'lar.
+B1 Migration, foreign key, unique ve index: SQL migration hazır, uzak uygulama bekliyor.
+B2 İlişkiler: kullanıcı-klasör, kullanıcı-dosya, klasör-dosya, klasör-alt klasör; README ER diyagramı.
+B3 Seed: scripts/seed.mjs 10 klasör + 10 gerçek dosya oluşturur, henüz uzak veritabanında çalıştırılmadı. 10 profil oluşturulmadı.
+B4 Sorgular: sayfalı dosya sorgusu + klasör listesi; kayıt başına ek sorgu yok. Supabase kullanılıyor, Prisma Client yok.
+C1 İki varlıkta CRUD: src/components/drive.tsx; canlı uçtan uca doğrulama bekliyor.
+C2 Form değerleri hata halinde korunur; klasör ilişkisi select ile seçilir.
+C3 PAGE_SIZE=10, range(), order() uygulanmış.
+C4 Arama ilike, MIME filtreleri uygulanmış.
+C5 Silme onayı + FK RESTRICT var; canlı doğrulama bekliyor.
+C6 Dosya detayında konum, tür, tarih, açıklama ve boyut; klasör detayında alt klasörler ve içerik bağlantısı.
+D1 Zod arayüz doğrulaması + otoriter SQL/storage kontrolleri; sunucu tarafında Zod kullanılmıyor.
+D2 RLS, foreign key, trigger, check ve unique kontrolleri; uzak güvenlik testleri bekliyor.
+D3 .env.example var, .env* gitignore içinde; son teslimde git takibi kontrol edilmeli.
+D4 React metin kaçışı kullanılıyor, dangerouslySetInnerHTML yok.
+E1 Ortak uygulama düzeni, gezinme ve klasör yolu var.
+E2 Mobil CSS hazır, 375 px görsel kontrol bekliyor.
+E3 Boş durum, başarı ve hata mesajları var.
+E4 Konsepte özgü Türkçe adlar kullanıldı.
+F1 İlk tur: 15/15 birim testi geçti. Canlı CRUD testleri değil.
+F2 Saf iş kuralları src/lib/rules.ts içinde.
+F3 İlk build TypeScript ayarı nedeniyle başarısızdı; düzeltildi. İkinci build Windows EPERM hatası aldı. İzinli üçüncü üretim derlemesi başarıyla tamamlandı.
+G1 Vercel production yayını henüz yok.
+G2 Canlı kalıcılık kontrolü bekliyor.
+G3 README kurulum, yayın ve ER diyagramı hazır; canlı adres bekliyor.
+G4 Git deposu ve anlamlı commit geçmişi henüz oluşturulmadı. Geçmiş tarihli/sahte commit üretilmedi.
+G5 Private GitHub depo ve öğretmen collaborator daveti henüz yapılmadı.
+H1 docs/ai-log/session-log.md özet kaydı var; tam sohbet dışa aktarımı değildir.
+H2 docs/YANSITMA.md öğrencinin kendi en az 200 kelimelik yanıtını bekliyor.
+H3 Bu dosyada kanıt yolları ve tur geçmişi tutuluyor; nihai puan verilmedi.
+
+WORD ÖDEVİ
+teslim/Mini_Drive_Odev_Yanitlari.docx ve .txt hazır.
+5. maddede gerçek yayın adresi bekleniyor. 6. madde kullanıcının tercihiyle boş.
+Belge oluşturuldu, LibreOffice bulunamadığı için görsel render kontrolü henüz yapılamadı.
