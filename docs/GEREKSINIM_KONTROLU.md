@@ -15,6 +15,7 @@ Kaynak: Kullanıcının eklediği `26-27-bto-303-ara-uygulama-6.md`.
 | Hakkında | Yoktu | Giriş sonrası iki cümlelik servis seçimi açıklaması |
 | Ek özellik | Arama, filtre, ızgara/liste | Korundu |
 
-Yeni kodun üretim derlemesi geçti. Yeni migration ve sunucu anahtarı canlı ortamda uygulanmadan bu maddeler tamamlanmış sayılmaz. Canlı A/B yetki ve gerçek dosya testleri ayrıca çalıştırılacaktır. Eski sürümün sekiz SQL testi yeni modüllerin doğrulandığı anlamına gelmez.
+Yeni sürüm canlıya uygulandı. 22 birim testi ve üretim derlemesi geçti. Gerçek Supabase üzerinde A/B yetki, paylaşım, dosya, çöp kutusu, 20 MB kota ve hesap temizliği kontrolleri başarılı. Vercel üretim adresinde demo giriş, kota, gerçek dosya yükleme/indirme ve özel dosya erişimi de doğrulandı. Ayrıntılar DEGERLENDIRME.txt dosyasındadır.
 
 GitHub yeni yönergede zorunlu değildir. Depo kullanıcının açık isteğiyle public yapılmıştır; önceki private-depo koşulu bu ödev için uygulanmaz.
+

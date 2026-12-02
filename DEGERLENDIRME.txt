@@ -1,45 +1,42 @@
-BTÖ-303 ARA UYGULAMA 6 — GÜNCEL DURUM
+BTÖ-303 ARA UYGULAMA 6 — SON DOĞRULAMA
 
-Esas alınan kaynak: Kullanıcının eklediği 26-27-bto-303-ara-uygulama-6.md.
-Önceki Laravel/Next.js rubrikleri yerine bu ödevin beş modülü uygulanır.
+Canlı adres: https://mini-drive-24053035014.vercel.app/
+GitHub: https://github.com/AliDKaya/mini-drive-24053035014
 
-YERELDE HAZIRLANANLAR
-Modül 1: Kayıt/giriş korunuyor; profil düzenleme, kota ve hesap silme sunucu işlemleri eklendi.
-Modül 2: İç içe klasörler ve döngü engeli korunuyor; alt ağaçla çöpe taşıma eklendi.
-Modül 3: Sunucuda tür/uzantı/3 MB doğrulaması, 20 MB kota; ilerleme, küçük resim ve PDF/görsel önizleme eklendi.
-Modül 4: Çöp kutusu, geri yükleme, kalıcı silme ve boşaltma eklendi.
-Modül 5: E-posta ile viewer/editor paylaşımı, miras alınan izinler, değiştirme ve kaldırma eklendi.
-Ek özellik: Arama, filtre, ızgara/liste. Hakkında ekranında iki cümlelik servis seçimi var.
-Demo: Sabit A/B hesapları ve örnek iç içe/paylaşılan dosyalar için server-only kurulum eklendi.
+Güncel sürüm Vercel üretim ortamına uygulandı. 001 ve 002 migration Supabase'de çalıştırıldı.
+Kullanıcı kotası 20 MB, dosya sınırı 3 MB. Kabul edilen türler JPG/PNG/WEBP/PDF.
+Sunucu anahtarı yalnızca yerel ve Vercel sunucu ortamında; Git'te .env.example dışında ortam dosyası yok.
 
-KANIT DOSYALARI
-src/components/drive-v2.tsx
-src/app/api/drive/route.ts
-src/app/api/upload/route.ts
-src/app/api/files/[id]/route.ts
-src/app/api/demo/route.ts
-src/lib/server.ts, file-validation.ts, demo.ts
-supabase/migrations/002_assignment6.sql
-tests/security.test.ts
-scripts/integration.mjs
+DEMO HESAPLAR
+A: a@demo.com / Demo1234
+B: b@demo.com / Demo1234
+Giriş ekranında iki demo düğmesi ve şifre görünür. İki hesap da giriş yaptı.
+A'da üç seviyeli klasörler, gerçek PNG dosyaları ve B ile paylaşılan klasör hazır.
 
-KONTROLLER
-22 birim testi geçti.
-TypeScript kontrolü geçti.
-Yeni API rotalarını içeren üretim derlemesi geçti.
-Son SQL düzeltmeleri dahil yeni migration canlı ortamda henüz çalıştırılmadı.
-Canlı A/B paylaşım, quota, restore/purge ve fiziksel dosya testleri henüz çalıştırılmadı.
-Önceki sürümdeki 8 SQL testi yeni sunucu modelinin doğrulanması olarak sayılmaz.
+GEÇEN KONTROLLER
+22 birim testi, TypeScript kontrolü ve üretim derlemesi başarılı.
+Gerçek Supabase üzerinde API kontrolleri:
+- İki demo hesabın girişi ve üç seviyeli klasör oluşturma.
+- Gerçek dosya yükleme ve aynı baytlarla indirme.
+- Uzantısı değiştirilmiş EXE ve 3 MB üzeri dosyanın reddi.
+- B'nin A'nın özel dosyasına doğrudan erişiminin reddi.
+- Görüntüleyicinin alt dosyayı okuyup değiştirememesi.
+- Düzenleyicinin yükleme/düzenleme yapabilmesi; silememesi.
+- Paylaşım kaldırılınca erişimin kesilmesi.
+- Alt ağaçla çöpe taşıma, geri yükleme ve kalıcı silme.
+- İzole hesapta toplam 20 MB kotanın aşılmasının reddi.
+- Profil güncelleme; hesap silmede Auth, DB ve Storage temizliği.
 
-KALAN KURULUM
-SUPABASE_SERVICE_ROLE_KEY, sadece .env.local ve Vercel sunucu ortamına eklenecek.
-Bu anahtarın ayar sayfasına erişim otomatik inceleme tarafından açık izin olmadığı için durduruldu; kullanıcı onayı istendi.
-Anahtar hazır olunca 002 migration uygulanacak, demo kurulacak, yeni sürüm test edilip yayınlanacak.
-Şu anki canlı sürüm yeni yönergenin tamamını karşılıyor olarak sunulmamalıdır.
+Vercel üretim adresinde ayrıca doğrulandı:
+- API oturum zorunluluğu; iki demo hesap ve 20 MB kota.
+- Gerçek dosya yükleme/indirme ve özel dosyanın B'ye kapalı olması.
+- Demo düğmelerinin görünümü, Demo A dosya ekranı ve profil/kota ekranı.
+- 375 px görünümde belge genişliği ekranı aşmadı.
 
-TESLİM
-Canlı: https://mini-drive-24053035014.vercel.app/
-GitHub: https://github.com/AliDKaya/mini-drive-24053035014 (kullanıcının açık isteğiyle public).
-Word/TXT yanıtları teslim klasöründe. Word sayfa görselleri LibreOffice olmadığı için doğrulanamadı.
+Kanıt betikleri: scripts/integration.mjs, scripts/quota-account-check.mjs, scripts/production-smoke.mjs.
+Yeni modüller: src/components/drive-v2.tsx, src/app/api, supabase/migrations/002_assignment6.sql.
+Gereksinim karşılaştırması: docs/GEREKSINIM_KONTROLU.md.
+Hakkında ekranında iki cümlelik servis seçimi; ek özellik olarak arama, filtre ve liste/ızgara görünümü var.
 
-SON DOĞRULAMA: 002 migration canlı Supabase projesinde başarıyla uygulandı. Sunucu anahtarı çıktı ve Git'e yazılmadan yerel ve Vercel sunucu ortamına kaydedildi. 10 gerçek bulut/API kontrolü geçti: A/B giriş, üç seviye klasör, gerçek dosya yükleme-indirme, sahte dosya ve boyut reddi, özel dosya erişim engeli, viewer/editor izinleri, paylaşımı kaldırma, trash/restore/purge. Ayrı izole hesapta 20 MB kota aşımı, profil güncelleme ve hesabın Auth+DB+Storage temizliği de geçti. Üretim derlemesi başarılı. Son Vercel dağıtımı takip ediliyor.
+Word/TXT ödev yanıtları teslim klasöründe, Vercel bağlantısı eklenmiş durumda.
+Word dosyasının sayfa görselleri LibreOffice bulunmadığı için doğrulanamadı.
