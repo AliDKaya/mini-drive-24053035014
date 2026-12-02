@@ -41,3 +41,5 @@ TESLİM
 Canlı: https://mini-drive-24053035014.vercel.app/
 GitHub: https://github.com/AliDKaya/mini-drive-24053035014 (kullanıcının açık isteğiyle public).
 Word/TXT yanıtları teslim klasöründe. Word sayfa görselleri LibreOffice olmadığı için doğrulanamadı.
+
+SON DOĞRULAMA: 002 migration canlı Supabase projesinde başarıyla uygulandı. Sunucu anahtarı çıktı ve Git'e yazılmadan yerel ve Vercel sunucu ortamına kaydedildi. 10 gerçek bulut/API kontrolü geçti: A/B giriş, üç seviye klasör, gerçek dosya yükleme-indirme, sahte dosya ve boyut reddi, özel dosya erişim engeli, viewer/editor izinleri, paylaşımı kaldırma, trash/restore/purge. Ayrı izole hesapta 20 MB kota aşımı, profil güncelleme ve hesabın Auth+DB+Storage temizliği de geçti. Üretim derlemesi başarılı. Son Vercel dağıtımı takip ediliyor.

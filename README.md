@@ -4,7 +4,7 @@ Canlı adres: https://mini-drive-24053035014.vercel.app/
 
 Ali Kaya — 24053035014. Next.js, TypeScript ve Supabase ile dosya yönetimi uygulaması. Kullanıcı kendi alanında klasörler oluşturur ve dosyalarını düzenler. Dosya ve klasörleri kayıtlı kullanıcılarla görüntüleyici veya düzenleyici olarak paylaşabilir. Silinen öğeler çöp kutusundan geri alınabilir. İç içe klasörler, arama, filtreler ve liste/ızgara görünümü bulunur. Gerçek dosyalar özel Supabase Storage deposunda, kayıtlar PostgreSQL'de tutulur.
 
-> Yeni yönergeye uyarlanan ikinci sürüm yerelde hazırlanmıştır. `002_assignment6.sql` ve sunucu anahtarı canlı ortamda uygulanmadan bu sürüm yayınlanmamalıdır. İlk canlı sürümün doğrulamaları yeni modüllerin doğrulandığı anlamına gelmez.
+Yeni yönergeye göre paylaşım, çöp kutusu, profil/hesap silme ve 20 MB kota uygulanmıştır. İki demo hesap ve örnek bulut dosyaları hazırdır.
 
 ## Kurulum
 
@@ -56,3 +56,4 @@ erDiagram
 Next.js projesi olarak dağıtın. `.env.example` içindeki üç değişkeni Vercel ortamına ekleyin. Service role anahtarında `NEXT_PUBLIC_` öneki kullanmayın. Migration ve ortam kurulumu bitince üretime dağıtın, demo kurulumunu ve canlı testleri çalıştırın. Gizli sekmede giriş sayfasının açıldığını da doğrulayın.
 
 Yönerge karşılaştırması `docs/GEREKSINIM_KONTROLU.md` içindedir. Bu ödevde GitHub zorunlu değildir; depo kullanıcının isteğiyle public'tir. Ödev yanıtları `teslim/` klasöründe, canlı doğrulama durumu `DEGERLENDIRME.txt` içindedir.
+

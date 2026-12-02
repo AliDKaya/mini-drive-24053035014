@@ -6,3 +6,5 @@ node_modules/
 docs/rendered/
 *.tsbuildinfo
 next-env.d.ts
+.setup-bridge.py
+
