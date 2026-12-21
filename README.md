@@ -1,6 +1,26 @@
-Canlı adres: https://mini-drive-24053035014.vercel.app/
+# Mini Drive
 
-# Mini Drive — BTÖ-303 Ara Uygulama 6
+**BTÖ-303 · Ara Uygulama 6**
+
+Klasör oluşturma, dosya önizleme, paylaşım ve çöp kutusu işlevleri olan dosya yönetimi uygulaması.
+
+[Canlı uygulamayı aç](https://mini-drive-24053035014.vercel.app/) · [Gereksinim kontrolü](docs/GEREKSINIM_KONTROLU.md) · [Proje çıktıları](docs/CIKTILAR.md)
+
+## Kısa kullanım
+
+Giriş ekranındaki örnek hesapları kullanarak klasörler arasında gezinin. Kişisel dosya yüklemeden önizleme, paylaşım ve çöp kutusunu inceleyin.
+
+## Çıktılar
+
+- [Canlı kontrol notu](docs/CANLI_KONTROL.md)
+- [Ödev yanıtları](teslim/Mini_Drive_Odev_Yanitlari.docx)
+- [Test kaynakları](tests)
+
+**Doğrulama:** Canlı ana sayfa açıldı. Hesap ve paylaşım senaryoları bu düzenlemede yeniden çalıştırılmadı.
+
+---
+
+Canlı adres: https://mini-drive-24053035014.vercel.app/
 
 Ali Kaya — 24053035014. Next.js, TypeScript ve Supabase ile dosya yönetimi uygulaması. Kullanıcı kendi alanında klasörler oluşturur ve dosyalarını düzenler. Dosya ve klasörleri kayıtlı kullanıcılarla görüntüleyici veya düzenleyici olarak paylaşabilir. Silinen öğeler çöp kutusundan geri alınabilir. İç içe klasörler, arama, filtreler ve liste/ızgara görünümü bulunur. Gerçek dosyalar özel Supabase Storage deposunda, kayıtlar PostgreSQL'de tutulur.
 
@@ -56,4 +76,3 @@ erDiagram
 Next.js projesi olarak dağıtın. `.env.example` içindeki üç değişkeni Vercel ortamına ekleyin. Service role anahtarında `NEXT_PUBLIC_` öneki kullanmayın. Migration ve ortam kurulumu bitince üretime dağıtın, demo kurulumunu ve canlı testleri çalıştırın. Gizli sekmede giriş sayfasının açıldığını da doğrulayın.
 
 Yönerge karşılaştırması `docs/GEREKSINIM_KONTROLU.md` içindedir. Bu ödevde GitHub zorunlu değildir; depo kullanıcının isteğiyle public'tir. Ödev yanıtları `teslim/` klasöründe, canlı doğrulama durumu `DEGERLENDIRME.txt` içindedir.
-
